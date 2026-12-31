@@ -1,0 +1,234 @@
+:root {
+    --ink: #243140;
+    --muted: #5c6b7a;
+    --green: #8dc63f;
+    --line: #e3e7ee;
+    --bg: #f5f6f8;
+    --nav-width: 232px;
+    --header-height: 52px;
+    --footer-height: 28px;
+    --font: "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+}
+
+.app {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+    grid-template-rows: var(--header-height) minmax(0, 1fr) var(--footer-height);
+    transition: grid-template-columns 0.2s ease;
+}
+
+.app.is-collapsed { --nav-width: 60px; }
+
+.topbar {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    display: block;
+    height: 32px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.sidebar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.nav-toggle {
+    flex: 0 0 var(--header-height);
+    height: var(--header-height);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.nav-toggle:hover { background: #f7f8fa; }
+
+.nav-toggle:focus-visible,
+.nav-link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap: 4px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-link:hover { background: #f4f6f8; }
+
+.nav-link.is-active {
+    background: #f3f8ea;
+    box-shadow: inset 3px 0 0 var(--green);
+    font-weight: 600;
+}
+
+.icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+}
+
+.icon-expand { display: none; }
+
+.app.is-collapsed .icon-collapse { display: none; }
+.app.is-collapsed .icon-expand { display: block; }
+
+.app.is-collapsed .nav-menu { padding: 8px 6px; }
+
+.app.is-collapsed .nav-link {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+}
+
+.app.is-collapsed .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.main {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    overflow: auto;
+    padding: 28px 24px 32px;
+}
+
+.page h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.page p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.config {
+    margin: 20px 0 0;
+    max-width: 36rem;
+}
+
+.config div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+
+.config dt { color: var(--muted); }
+.config dd { margin: 0; overflow-wrap: anywhere; }
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+
+.footer {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--footer-height);
+    padding: 0 8px;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+    :root { --header-height: 48px; }
+
+    .app,
+    .app.is-collapsed { --nav-width: 52px; }
+
+    .sidebar {
+        position: absolute;
+        z-index: 3;
+        top: 0;
+        left: 0;
+        bottom: var(--footer-height);
+        width: 220px;
+        box-shadow: 8px 0 24px rgba(36, 49, 64, 0.12);
+    }
+
+    .app.is-collapsed .sidebar {
+        width: 52px;
+        box-shadow: none;
+    }
+
+    .topbar { padding: 0 10px; }
+    .logo { height: 26px; }
+    .main { padding: 20px 14px 24px; }
+    .page h1 { font-size: 1.3rem; }
+
+    .config div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app { transition: none; }
+}

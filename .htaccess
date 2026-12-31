@@ -1,0 +1,8 @@
+# Project root is not the web root. Point the vhost at /public.
+# If this folder is ever exposed, block secrets and application code.
+
+<Files ".env">
+    Require all denied
+</Files>
+
+RedirectMatch 403 ^/(?:\.env|php/|views/)
